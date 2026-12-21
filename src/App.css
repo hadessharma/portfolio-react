@@ -1,35 +1,187 @@
-html {
+:root {
+  --page: #f8f5ec;
+  --ink: #252823;
+  --blue: #244e74;
+  --quiet: #625f56;
+  --rust: #a34221;
+  --rule: color-mix(in srgb, var(--ink) 21%, transparent);
 }
 
-body {
-  font-family: "Poppins", sans-serif;
+:root.dark {
+  color-scheme: dark;
+  --page: #191c1e;
+  --ink: #f1eadb;
+  --blue: #a4c8eb;
+  --quiet: #bbb7ae;
+  --rust: #f4a57a;
 }
 
-.underline-effect {
+body { background: var(--page); }
+body:has(dialog[open]) { overflow: hidden; }
+.journal {
+  width: min(88%, 920px);
+  margin-inline: auto;
+  color: var(--ink);
+  font: 16px/1.6 system-ui, sans-serif;
+}
+.journal :is(h1, h2) { color: inherit; }
+.journal :is(section, footer) { scroll-margin-top: 20px; }
+.masthead, .masthead :is(nav, .tools), .journal :is(footer, .dsrow, .dshead, .article-link) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+.masthead {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--ink);
+  font-size: 14px;
+}
+.masthead .signature { font: bold 20px monospace; color: var(--blue); letter-spacing: -1px; }
+.masthead nav[aria-label] { gap: clamp(16px, 3vw, 36px); }
+.masthead .tools { gap: 2px; }
+.masthead .tools a { margin-right: 10px; }
+.masthead :is(a, button) { display: inline-grid; place-items: center; min-height: 44px; }
+.masthead button { width: 44px; font-size: 19px; }
+.masthead dialog { margin: auto; background: transparent; color: white; width: min(96vw, 900px); }
+.masthead dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.masthead button.terminal-close { display: grid; margin-left: auto; background: #182030; border-radius: 50%; }
+.journal :is(a,button,summary) { cursor: pointer; transition: color .18s ease; }
+.journal :is(a,button,summary):hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.journal .hero {
+  display: grid;
+  grid-template-columns: 1fr 31%;
+  gap: 4%;
+  align-items: center;
+  padding: clamp(44px, 6vw, 78px) 0;
+}
+.journal small { font: 500 12px/1.5 monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); }
+.journal small i { color: var(--rust); font-style: normal; }
+.journal h1 { font: 400 min(9.25vw, 98px)/1.06 Georgia, serif; letter-spacing: -.066em; margin: 14px 0 18px; }
+.journal h1 em { color: var(--blue); }
+.journal .hero p { font: 400 clamp(21px, 2.4vw, 29px)/1.36 Georgia, serif; letter-spacing: -.02em; max-width: 36ch; }
+.journal figure { color: var(--blue); text-align: center; }
+.journal figure svg { width: 100%; }
+.journal section { padding-bottom: 38px; }
+.journal .dshead { padding: 22px 0 18px; border-top: 1px solid var(--ink); }
+.journal h2 { font: 400 clamp(28px, 4vw, 38px) Georgia, serif; letter-spacing: -.04em; }
+.journal :is(details, .article-link) { border-top: 1px solid var(--rule); }
+.journal summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 14px;
+  padding: 19px 0;
+  align-items: center;
+  list-style: none;
+}
+.journal summary::-webkit-details-marker { display: none; }
+.journal summary::after { content: '+'; font: 22px monospace; color: var(--blue); grid-area: 1 / 2; }
+.journal details[open] summary::after { content: '−'; }
+.journal .dsrow { gap: 4px 12px; }
+.journal strong { font: 400 25px/1.25 Georgia, serif; letter-spacing: -.025em; }
+.journal time { font: 13px monospace; color: var(--quiet); }
+.journal .job { color: var(--quiet); font-size: 15px; }
+.journal .body { max-width: 78ch; padding-bottom: 26px; line-height: 1.65; }
+.journal .body b { color: var(--blue); font-weight: 600; }
+.journal .body small { display: block; margin-top: 14px; letter-spacing: .035em; }
+.journal ul { list-style: disc; padding-left: 1.25em; }
+.journal li { padding-left: .3em; }
+.journal li + li { margin-top: 12px; }
+.journal li::marker { color: var(--blue); }
+.journal .journal-link { display: inline-block; padding: 12px 0; font-size: 15px; color: var(--blue); }
+.journal .article-link { padding: 20px 0; gap: 8px; }
+.article-link strong { flex: 1 1 350px; }
+.journal .note { max-width: 70ch; color: var(--quiet); }
+.journal footer { border-top: 1px solid var(--ink); padding: 24px 0 84px; font-size: 15px; color: var(--blue); }
+.journal footer a:first-child { margin-right: auto; }
+
+@media (max-width: 820px) {
+  .masthead { padding: 8px 0; gap: 0; }
+  .masthead nav[aria-label] { order: 3; width: 100%; gap: 6px; }
+}
+@media (max-width: 620px) {
+  .journal { font-size: 15px; }
+  .masthead { font-size: 13px; }
+  .masthead .signature { font-size: 16px; }
+  .masthead .tools a { margin-right: 3px; }
+  .journal .hero { display: block; padding: 36px 0; }
+  .journal h1 { font-size: 14vw; }
+  .journal .dsrow { flex-direction: column; align-items: start; }
+  .journal summary::after { align-self: start; }
+  .journal small { font-size: 11px; }
+  .journal footer a:first-child { width: 100%; }
+  .journal .dshead { gap: 6px; }
+}
+
+@media (max-width: 360px) {
+  .masthead { width: 94%; }
+  .masthead button { width: 37px; }
+}
+
+.journal .study-link .job { display: block; margin-top: 4px; }
+.journal .study-link small { color: var(--blue); }
+.journal .branches {
   position: relative;
-  overflow: hidden;
+  display: block;
+  width: 100%;
+  max-width: 290px;
+  min-width: 180px;
+  justify-self: end;
+  margin-inline: auto;
 }
-
-.underline-effect::after {
+.branches .branch-node {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.branch-node::before, .branch-node::after {
   content: "";
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  transform-origin: center;
-  width: 0;
-  height: 1px; /* Thinner line for a subtle effect */
-  background-color: rgba(255, 255, 255, 0.4); /* Very light underline */
-  transition: width 0.35s ease;
+  border-radius: 50%;
+  width: 17px;
+  height: 17px;
+  background: var(--page);
+  border: 2px solid var(--blue);
 }
-
-.underline-effect:hover::after {
-  width: 80%; /* Adjust this value to control the final underline length */
+.branch-node::after {
+  width: 31px;
+  height: 31px;
+  border: 1px dashed currentColor;
+  background: transparent;
+  opacity: .6;
 }
-
-/* Hide fixed top navbar on mobile/tablet viewports when project modal is open */
-@media (max-width: 1023px) {
-  body.ReactModal__Body--open nav.fixed.top-0 {
-    display: none !important;
-  }
+.branch-node:last-of-type, .branch-node[aria-expanded=true] { color: var(--rust); }
+.branch-node:last-of-type::before, .branch-node[aria-expanded=true]::before {
+  background: var(--rust);
+  border-color: var(--rust);
+}
+.branches .milestone {
+  position: absolute;
+  top: 3%;
+  left: 0;
+  padding: 10px 14px;
+  background: var(--page);
+  border-left: 2px solid var(--rust);
+  box-shadow: 0 3px 18px rgb(0 0 0 / 10%);
+  text-align: left;
+  font: 19px/1.4 Georgia, serif;
+}
+.branches .milestone.below { top: auto; bottom: 0; left: auto; right: 0; }
+.branches .milestone small { display: block; font-size: 11px; }
+@media (prefers-reduced-motion: no-preference) {
+  .branch-node[aria-expanded=true]::after { animation: spin-node 8s linear infinite; }
+  @keyframes spin-node { to { transform: rotate(360deg); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .branches .commit { display: none; }
+}
+@media (max-width: 620px) {
+  .journal .branches { width: 200px; margin-top: 16px; }
+  .branches .milestone { padding: 6px 9px; font-size: 16px; }
+  .branches .milestone.below { right: -10%; bottom: -4%; }
 }

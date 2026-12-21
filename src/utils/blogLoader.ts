@@ -1,12 +1,12 @@
 import { BlogPost } from '../components/data/blogData';
 
 // Dynamic imports for blog content
-const importMetadata = import.meta.glob('/src/content/blog/*/metadata.json', { eager: true });
-const importContent = import.meta.glob('/src/content/blog/*/post.md', { query: '?raw', import: 'default', eager: true });
+const importMetadata = import.meta.glob<{ default: Omit<BlogPost, "content"> }>('/src/content/blog/*/metadata.json', { eager: true });
+const importContent = import.meta.glob<string>('/src/content/blog/*/post.md', { query: '?raw', import: 'default', eager: true });
 
 // Function to extract slug from file path
 const extractSlug = (path: string): string => {
-  const match = path.match(/\/blog\/([^\/]+)\//);
+  const match = path.match(/\/blog\/([^/]+)\//);
   return match ? match[1] : '';
 };
 
@@ -20,7 +20,7 @@ export const loadBlogPosts = (): BlogPost[] => {
     if (!slug) return;
 
     // Get metadata
-    const metadata = (importMetadata[metadataPath] as any).default;
+    const metadata = importMetadata[metadataPath].default;
     
     // Get corresponding content
     const contentPath = metadataPath.replace('metadata.json', 'post.md');

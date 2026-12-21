@@ -1,7 +1,6 @@
 import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getBlogPostBySlug } from "../../utils/blogLoader";
-import Navbar from "../Navbar/navbar";
 
 const BlogPost: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -11,8 +10,7 @@ const BlogPost: React.FC = () => {
   if (!post) {
     return (
       <>
-        <Navbar />
-        <div className="min-h-screen bg-paper-base pt-20 pb-16 flex items-center justify-center">
+        <div className="min-h-screen bg-paper-base pt-10 pb-16 flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-4xl font-bold text-paper-ink mb-4">
             Post Not Found
@@ -47,8 +45,7 @@ const BlogPost: React.FC = () => {
 
   return (
     <>
-      <Navbar />
-      <div className="min-h-screen bg-paper-base pt-20 pb-16">
+      <div className="min-h-screen bg-paper-base pt-10 pb-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back Button */}
         <div className="mb-8">
@@ -108,7 +105,7 @@ const BlogPost: React.FC = () => {
                   d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                 />
               </svg>
-              {new Date(post.date).toLocaleDateString("en-US", {
+              {new Date(post.date).toLocaleDateString("en-US", { timeZone: "UTC",
                 year: "numeric",
                 month: "long",
                 day: "numeric"

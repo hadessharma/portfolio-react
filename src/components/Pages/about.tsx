@@ -1,77 +1,41 @@
-import React from "react";
-import experienceIcon from "../../assets/experience.png";
-import educationIcon from "../../assets/education.png";
-
-const About: React.FC = () => {
+export default function Experience() {
   return (
-    <div
-      className="min-h-full flex flex-col justify-center items-center px-4 py-8 bg-transparent"
-    >
-      {/* Header */}
-      <div className="text-center mb-14 md:mb-16 max-w-4xl mx-auto space-y-4 md:space-y-5">
-        <h2 className="paper-eyebrow">Get To Know More</h2>
-        <h1 className="paper-title paper-title-underline">About Me</h1>
-        <p className="paper-copy text-base md:text-xl max-w-3xl mx-auto pt-3">
-          I am a <strong>Founding Software Engineer</strong> and <strong>Solutions Architect</strong>, focused on
-          building full-stack applications and backend systems that solve real-world problems.
-          <br /><br />
-          I build AI-driven software solutions by leveraging AI agents and agentic coding workflows to accelerate delivery and improve system quality.
-          Alongside that, I apply DevOps and cloud architecture practices to ensure everything is resilient, efficient, and production-ready.
-        </p>
-      </div>
-
-      {/* Cards Section */}
-      <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto w-full">
-        {/* Experience Card */}
-        <div className="paper-card p-8 transition-all duration-300 hover:border-paper-accent/50 hover:-translate-y-1">
-          <div className="flex items-center justify-center mb-6">
-            <div className="paper-logo-stamp w-12 h-12 mr-4">
-              <img
-                src={experienceIcon}
-                alt="Experience"
-                className="w-6 h-6 paper-icon"
-              />
-            </div>
-            <h3 className="text-2xl font-bold text-paper-accent">Experience</h3>
-          </div>
-          <div className="space-y-4 text-center">
-            <div className="paper-card-muted p-4">
-              <h4 className="text-lg font-semibold text-paper-ink mb-1">Software Engineer</h4>
-              <p className="text-paper-muted">4+ years of industry experience</p>
-            </div>
-            <div className="paper-card-muted p-4">
-              <h4 className="text-lg font-semibold text-paper-ink mb-1">Core Competencies</h4>
-              <p className="text-paper-muted">AI-Driven Development, Distributed Systems, and DevOps</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Education Card */}
-        <div className="paper-card p-8 transition-all duration-300 hover:border-paper-accent/50 hover:-translate-y-1">
-          <div className="flex items-center justify-center mb-6">
-            <div className="paper-logo-stamp w-12 h-12 mr-4">
-              <img
-                src={educationIcon}
-                alt="Education"
-                className="w-6 h-6 paper-icon"
-              />
-            </div>
-            <h3 className="text-2xl font-bold text-paper-accent">Education</h3>
-          </div>
-          <div className="space-y-4 text-center">
-            <div className="paper-card-muted p-4">
-              <h4 className="text-lg font-semibold text-paper-ink mb-1">M.S. Computer Science</h4>
-              <p className="text-paper-muted">Arizona State University, USA</p>
-            </div>
-            <div className="paper-card-muted p-4">
-              <h4 className="text-lg font-semibold text-paper-ink mb-1">B.Tech. Computer Science</h4>
-              <p className="text-paper-muted">SRM University, India</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <section id="about">
+      <div className="dshead"><h2>Experience</h2><small>01 / Career</small></div>
+      <details id="rubrik" open>
+        <summary>
+            <span className="dsrow"><strong>Rubrik</strong><time>Jul 2026 – Present</time></span>
+            <span className="job">Software Engineer 2</span>
+        </summary>
+        <ul className="body">
+          <li>Built an AI pipeline to route CI failures before filing tickets. Shadow testing and confidence calibration helped bring misattribution to <b>15% for high-confidence diagnoses</b>, compared with a <b>41% baseline across all monorepo CI failures</b>.</li>
+          <li>Led Rubrik’s organization-wide migration to GitHub branch-based stacked PRs with adoption by <b>1,000+ engineers</b>, making the build-to-merge process <b>7× faster</b>. Automated merges and conflict recovery across two Jenkins pipelines handling <b>25 job-hours daily</b>.</li>
+          <li>Built a human-in-the-loop agentic workflow to triage failures across <b>250 CI pipelines</b> spanning all Rubrik products. Used engineers’ corrections to improve root cause analysis accuracy from <b>60% to 85% in 3 months</b>.</li>
+          <li>Led the development of the Pipeline Noise Reduction and Developer Experience dashboards in Snowflake and PostgreSQL. Worked with multiple teams to analyze <b>60-day trends</b> in root cause attribution accuracy, confidence calibration and stacked PR merge reliability, then <b>presented findings to senior engineering leaders</b>.</li>
+        </ul>
+      </details>
+      <details id="powerhouse">
+        <summary>
+            <span className="dsrow"><strong>Powerhouse9ja</strong><time>Jan 2026 – Jul 2026</time></span>
+            <span className="job">Founding Software Engineer</span>
+        </summary>
+        <ul className="body">
+          <li>Maintained <b>99% staging uptime</b> during the platform’s initial rollout by provisioning Azure networking, applications and compute with Terraform.</li>
+          <li>Created an audit trail for <b>4 types of records</b> by storing draw logs, tickets, user activity and transaction exports in Azure Data Lake Storage and building a Snowflake synchronization pipeline.</li>
+          <li>Optimized the transaction and draw backend to keep ticket purchase API latency <b>under 400 ms</b> and complete winner selection in <b>under 2 seconds</b>.</li>
+        </ul>
+      </details>
+      <details id="capgemini">
+        <summary>
+            <span className="dsrow"><strong>Capgemini</strong><time>Jun 2021 – Jul 2024</time></span>
+            <span className="job">Software Engineer → Software Engineer 2</span>
+        </summary>
+        <ul className="body">
+          <li>Cut cloud deployment time by <b>50%</b> by replacing manual provisioning with a one-click workflow built on ServiceNow, Python, Terraform and Azure DevOps.</li>
+          <li>Reduced monthly compute costs by <b>about 40%</b> by scheduling <b>100 EC2 instances</b> with AWS Lambda to limit idle time.</li>
+          <li>Shortened provisioning time for new environments by <b>30%</b> by standardizing AWS and Azure deployments with reusable Terraform modules.</li>
+        </ul>
+      </details>
+    </section>
   );
-};
-
-export default About;
+}

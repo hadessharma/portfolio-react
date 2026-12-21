@@ -48,6 +48,8 @@ export interface Project {
   info: string[];
   overview?: string;
   stack: string[];
+  slug?: string;
+  question?: string;
   featured?: boolean; // Add featured flag for top projects
   category: ProjectCategory;
 }
@@ -56,6 +58,8 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: "FairShare",
+    slug: "fairshare",
+    question: "What if you only shared the appetizer?",
     img: [fairShareImage1, fairShareImage2, fairShareImage3, fairShareImage4, fairShareImage5],
     app: false,
     github: "https://github.com/satwikm39/FairShare",
@@ -132,6 +136,8 @@ export const projects: Project[] = [
   },
   {
     name: "TerraZure",
+    slug: "terrazure",
+    question: "Provisioning AWS and Azure resources from one console",
     img: [terraZureImage1, terraZureImage2, terraZureImage4],
     app: false,
     github: "https://github.com/hadessharma/terraZure",
@@ -164,6 +170,8 @@ export const projects: Project[] = [
   },
   {
     name: "Elastic Face Recognition",
+    slug: "elastic-face-recognition",
+    question: "Scaling image processing with queue length",
     img: [elasticFaceRecognitionImage1],
     app: false,
     github: "https://github.com/hadessharma/Elastic-Face-Recognition-Service-on-AWS",
@@ -206,6 +214,10 @@ export const projects: Project[] = [
 ];
 
 // Helper function to get featured projects
-export const getFeaturedProjects = (): Project[] => {
-  return projects.filter(project => project.featured === true);
+type FeaturedProject = Project & { slug: string; question: string };
+
+export const getFeaturedProjects = (): FeaturedProject[] => {
+  return projects.filter((project): project is FeaturedProject =>
+    Boolean(project.featured && project.slug && project.question)
+  );
 };

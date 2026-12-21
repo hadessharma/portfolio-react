@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useCallback, useEffect } from "react";
 import { FiX, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 interface ImageModalProps {
@@ -20,21 +20,24 @@ const ImageModal: React.FC<ImageModalProps> = ({
 }) => {
   const hasMultipleImages = images && images.length > 1;
 
-  const onPrev = () => {
+  const onPrev = useCallback(() => {
     if (!hasMultipleImages) return;
     const prevIndex = (currentIndex - 1 + images.length) % images.length;
     onIndexChange(prevIndex);
-  };
+  }, [currentIndex, hasMultipleImages, images.length, onIndexChange]);
 
-  const onNext = () => {
+  const onNext = useCallback(() => {
     if (!hasMultipleImages) return;
     const nextIndex = (currentIndex + 1) % images.length;
     onIndexChange(nextIndex);
-  };
+  }, [currentIndex, hasMultipleImages, images.length, onIndexChange]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
       if (hasMultipleImages) {
         if (e.key === "ArrowLeft") onPrev();
         if (e.key === "ArrowRight") onNext();
@@ -48,7 +51,7 @@ const ImageModal: React.FC<ImageModalProps> = ({
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
     };
-  }, [isOpen, onClose, currentIndex, hasMultipleImages]); // Re-bind when currentIndex changes to ensure handler uses fresh index
+  }, [isOpen, onClose, onPrev, onNext, hasMultipleImages]);
 
   if (!isOpen || !images || !images.length) return null;
 

@@ -95,7 +95,7 @@ const Terminal: React.FC = () => {
         root.children!['about.md'] = {
             type: 'file',
             name: 'about.md',
-            content: "Founding Software Engineer | Solutions Architect. I build resilient cloud infrastructure and full-stack apps. Focused on automating the boring stuff.",
+            content: "Software Engineer 2 at Rubrik. I simplify workflows, automate repetitive tasks and integrate AI into existing systems.",
             parent: root
         };
 
@@ -120,31 +120,20 @@ const Terminal: React.FC = () => {
         setFileSystem(root);
     }, []);
 
-    const bootSequence = [
-        "Initializing system kernel...",
-        "Mounting file systems...",
-        "Loading user profile: deep_sharma",
-        "Starting shell session...",
-        "Welcome to DeepOS v2.0 (Developer Edition)",
-        "Type 'help' or 'hint' to see available commands."
-    ];
-
-    const initialized = useRef(false);
-
     useEffect(() => {
-        if (initialized.current) return;
-        initialized.current = true;
-
-        let delay = 0;
-        bootSequence.forEach((line, index) => {
-            setTimeout(() => {
-                setBootLines(prev => [...prev, line]);
-                if (index === bootSequence.length - 1) {
-                    setTimeout(() => setIsBooting(false), 500);
-                }
-            }, delay);
-            delay += 400 + Math.random() * 400; // Random delay between lines
-        });
+        const bootSequence = [
+            "Initializing system kernel...",
+            "Mounting file systems...",
+            "Loading user profile: deep_sharma",
+            "Starting shell session...",
+            "Welcome to DeepOS v3.0 (Developer Edition)",
+            "Type 'help' or 'hint' to see available commands."
+        ];
+        const timers = bootSequence.map((line, index) =>
+            window.setTimeout(() => setBootLines(prev => [...prev, line]), index * 400)
+        );
+        timers.push(window.setTimeout(() => setIsBooting(false), bootSequence.length * 400));
+        return () => timers.forEach(timer => window.clearTimeout(timer));
     }, []);
 
     useEffect(() => {
@@ -218,7 +207,7 @@ const Terminal: React.FC = () => {
                     </div>
                 );
                 break;
-            case 'ls':
+            case 'ls': {
                 // Get current directory node
                 let currentNode = fileSystem;
                 for (let i = 1; i < currentPath.length; i++) {
@@ -245,6 +234,7 @@ const Terminal: React.FC = () => {
                     output = <div className="flex flex-wrap">{items}</div>;
                 }
                 break;
+            }
             case 'cd':
                 if (!args[0]) {
                     setCurrentPath(['~']); // cd goes home
@@ -309,10 +299,10 @@ const Terminal: React.FC = () => {
     };
 
     return (
-        <div className="w-full max-w-4xl mx-auto bg-gray-900/90 rounded-lg border border-gray-700 shadow-2xl overflow-hidden font-mono text-sm md:text-base my-4 md:my-8 backdrop-blur-sm flex flex-col md:flex-row h-[550px] md:h-[600px]">
+        <div className="w-full max-w-4xl mx-auto bg-gray-900/90 rounded-lg border border-gray-700 shadow-2xl overflow-hidden font-mono text-sm md:text-base my-4 md:my-8 backdrop-blur-sm flex flex-col md:flex-row h-[min(70dvh,600px)]">
 
             {/* Sidebar / Profile Section */}
-            <div className="w-full md:w-1/3 bg-gray-800/50 border-b md:border-b-0 md:border-r border-gray-700 p-6 flex flex-col items-center justify-center text-center space-y-4 shrink-0">
+            <div className="w-full md:w-1/3 bg-gray-800/50 border-b md:border-b-0 md:border-r border-gray-700 p-6 hidden md:flex flex-col items-center justify-center text-center space-y-4 shrink-0">
                 <div className="relative group">
                     <img
                         src={profilePic}
@@ -329,9 +319,9 @@ const Terminal: React.FC = () => {
                 </div>
 
                 <div className="text-gray-400 text-sm space-y-2">
-                    <p>Founding Software Engineer</p>
-                    <p>DevOps Enthusiast</p>
-                    <p>Solutions Architect</p>
+                    <p>Software Engineer 2 at Rubrik</p>
+                    <p>AI Integration</p>
+                    <p>Cloud Automation</p>
                 </div>
 
                 <div className="w-full h-px bg-gray-700/50 my-4"></div>

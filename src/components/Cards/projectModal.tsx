@@ -1,5 +1,6 @@
-import React, { useState, useRef, useEffect } from "react";
-import Modal from "react-modal";
+import { Link } from "react-router-dom";
+import { createPortal } from "react-dom";
+import React, { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { Project } from "../data/projectData";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
@@ -11,8 +12,6 @@ interface ProjectModalProps {
   onClose: () => void;
   project: Project | null;
 }
-
-Modal.setAppElement("#root"); // Important for accessibility
 
 const ProjectModal: React.FC<ProjectModalProps> = ({
   isOpen,
@@ -76,20 +75,35 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
 
   const scrollTo = (index: number) => emblaApi && emblaApi.scrollTo(index);
 
+  const dialog = useRef<HTMLDialogElement>(null);
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    if (!element || !isOpen || !project) return;
+    element.showModal();
+    return () => element.close();
+  }, [isOpen, project]);
+
   if (!project) return null;
 
   const hasMultipleDemos = project.demo && project.demo.length > 1;
 
-  return (
-    <Modal
-      isOpen={isOpen}
-      onRequestClose={onClose}
-      className="fixed inset-0 flex items-center justify-center p-4 z-50"
-      overlayClassName="fixed inset-0 bg-paper-ink/55 z-40"
-      contentLabel="Project Modal"
+  return createPortal(
+    <dialog
+      ref={dialog}
+      aria-label={project.name}
+      className="m-auto w-[92%] max-w-5xl bg-transparent text-paper-ink backdrop:bg-black/60"
+      onCancel={event => {
+        event.preventDefault();
+        if (isZoomed) setIsZoomed(false);
+        else onClose();
+      }}
+      onClick={event => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
       <div className="relative bg-paper-surface rounded-md border border-paper-edge shadow-paper p-4 sm:p-6 max-w-5xl w-full max-h-[92vh] lg:max-h-[85vh] overflow-y-auto scrollbar-none md:scrollbar-thin md:scrollbar-thumb-paper-edge md:scrollbar-track-transparent">
         <button
+          aria-label="Close project"
           onClick={onClose}
           className="absolute top-3 right-3 p-1.5 sm:top-4 sm:right-4 sm:p-2 bg-paper-layer border border-paper-edge rounded-md text-paper-muted hover:border-paper-accent/50 hover:text-paper-accent transition-all duration-200 z-10"
         >
@@ -184,6 +198,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
               {project.name}
             </h2>
             <div className="text-paper-muted mb-6 space-y-3">
+              {project.slug && <Link className="block text-paper-accent underline mb-4" to={`/projects/${project.slug}`}>Read case study →</Link>}
               {project.info.map((paragraph, index) => {
                 if (paragraph.includes(": ")) {
                   const [title, desc] = paragraph.split(/:\s(.+)/);
@@ -276,7 +291,8 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
           alt={`${project.name} screenshot`}
         />
       )}
-    </Modal>
+    </dialog>,
+    document.body
   );
 };
 

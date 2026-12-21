@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import React, { useState, useEffect } from "react";
 import ProjectCard from "../Cards/projectCard";
 import ProjectModal from "../Cards/projectModal";
@@ -209,6 +210,7 @@ const ProjectDetailPanel: React.FC<{ project: ProjectType }> = ({ project }) => 
         <div className="xl:w-[40%] w-full flex flex-col justify-center space-y-4 my-auto">
           <div>
             <div className="text-paper-muted space-y-2.5 mb-4">
+              {project.slug && <Link className="block text-paper-accent underline mb-4" to={`/projects/${project.slug}`}>Read case study →</Link>}
               {project.info.map((paragraph, index) => {
                 if (paragraph.includes(": ")) {
                   const [title, desc] = paragraph.split(/:\s(.+)/);
@@ -295,14 +297,6 @@ const Project: React.FC = () => {
   // Auto-select first project in active category for desktop inline preview
   const activeProject = selectedProject || filteredProjects[0] || null;
 
-  useEffect(() => {
-    if (filteredProjects.length > 0) {
-      setSelectedProject(filteredProjects[0]);
-    } else {
-      setSelectedProject(null);
-    }
-  }, [activeCategory]);
-
   const openMobileModal = (project: ProjectType) => {
     setModalProject(project);
     setModalIsOpen(true);
@@ -345,7 +339,10 @@ const Project: React.FC = () => {
             {categories.map((cat) => (
               <button
                  key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
+                onClick={() => {
+                  setSelectedProject(null);
+                  setActiveCategory(cat.id);
+                }}
                 className={`px-4 py-2 text-xs md:text-sm font-semibold transition-all duration-200 border-t-2 border-x border-b border-transparent rounded-t-md -mb-[1px] whitespace-nowrap ${
                   activeCategory === cat.id
                     ? "bg-paper-surface border-paper-edge border-b-paper-surface text-paper-accent"

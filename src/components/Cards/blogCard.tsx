@@ -37,7 +37,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, onClick }) => {
       {/* Meta Information */}
       <div className="flex items-center justify-between text-sm text-paper-muted">
         <div className="flex items-center gap-4">
-          <span>{new Date(post.date).toLocaleDateString("en-US", {
+          <span>{new Date(post.date).toLocaleDateString("en-US", { timeZone: "UTC",
             year: "numeric",
             month: "long",
             day: "numeric"

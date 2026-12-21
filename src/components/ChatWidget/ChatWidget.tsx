@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import React, { useState, useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
 import { FiX, FiSend } from "react-icons/fi";
@@ -115,17 +116,18 @@ const ChatWidget: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-      {isOpen && (
-        <div className="mb-4 w-[90vw] sm:w-[450px] md:w-[500px] h-[550px] max-h-[80vh] flex flex-col bg-paper-surface border border-paper-edge rounded-2xl shadow-paper-soft overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
+    <>
+      {isOpen && createPortal(
+        <div className="fixed bottom-3 right-3 md:bottom-5 md:right-5 z-50 w-[90vw] sm:w-[450px] md:w-[500px] h-[550px] max-h-[90dvh] flex flex-col bg-paper-surface border border-paper-edge rounded-2xl shadow-paper-soft overflow-hidden animate-in slide-in-from-bottom-5 duration-300">
           {/* Header */}
-          <div className="flex items-center justify-between p-4 bg-paper-accent text-white">
+          <div className="flex items-center justify-between p-4 bg-paper-accent text-white dark:text-paper-base">
             <div>
-              <h3 className="font-semibold text-lg">Virtual Assistant</h3>
+              <h3 className="font-semibold text-lg text-inherit">Virtual Assistant</h3>
               <p className="text-xs opacity-90">Deep's AI Helper</p>
             </div>
             <button
               onClick={handleToggle}
+              aria-label="Close assistant"
               className="p-1 hover:bg-white/20 rounded-full transition-colors"
             >
               <FiX size={20} />
@@ -147,7 +149,7 @@ const ChatWidget: React.FC = () => {
                   <div
                     className={`max-w-[85%] rounded-2xl p-3 text-sm ${
                       msg.sender === "user"
-                        ? "bg-paper-accent text-white rounded-tr-sm"
+                        ? "bg-paper-accent text-white dark:text-paper-base rounded-tr-sm"
                         : "bg-paper-layer text-paper-ink border border-paper-edge rounded-tl-sm"
                     }`}
                   >
@@ -207,33 +209,27 @@ const ChatWidget: React.FC = () => {
                 disabled={isLoading}
               />
               <button
-                type="submit"
+                type="submit" aria-label="Send message"
                 disabled={!inputText.trim() || isLoading}
-                className="p-2.5 rounded-full bg-paper-accent text-white disabled:opacity-50 hover:opacity-90 transition-opacity flex-shrink-0"
+                className="p-2.5 rounded-full bg-paper-accent text-white dark:text-paper-base disabled:opacity-50 hover:opacity-90 transition-opacity flex-shrink-0"
               >
                 <FiSend size={18} />
               </button>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
-      {/* Toggle Button */}
       <button
         onClick={handleToggle}
-        className={`p-3 pr-5 rounded-2xl shadow-paper bg-paper-accent text-white hover:-translate-y-1 hover:shadow-lg transition-all duration-300 flex items-center gap-3 ${
-          isOpen ? "scale-0 opacity-0 pointer-events-none" : "scale-100 opacity-100"
-        }`}
+        aria-label="Ask Deep’s AI assistant"
+        title="Ask Deep’s AI assistant"
+        aria-expanded={isOpen}
       >
-        <div className="bg-white/20 p-2 rounded-xl">
-          <LuBot size={24} />
-        </div>
-        <div className="flex flex-col items-start text-left">
-          <span className="font-semibold text-sm leading-tight">Deep's AI Assistant</span>
-          <span className="text-xs text-white/90 mt-0.5">Ask about Deep!</span>
-        </div>
+        <LuBot size={20} />
       </button>
-    </div>
+    </>
   );
 };
 

@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { BlogPost, getAllTags } from "../data/blogData";
 import { loadBlogPosts } from "../../utils/blogLoader";
 import BlogCard from "../Cards/blogCard";
-import Navbar from "../Navbar/navbar";
 
 const Blog: React.FC = () => {
   const navigate = useNavigate();
@@ -33,8 +32,7 @@ const Blog: React.FC = () => {
 
   return (
     <>
-      <Navbar />
-      <div className="min-h-screen bg-paper-base pt-20 pb-16">
+      <div className="min-h-screen bg-paper-base pt-10 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-14 md:mb-16 space-y-4">

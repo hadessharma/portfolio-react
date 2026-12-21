@@ -1,52 +1,74 @@
-import React from "react";
-import { createPortal } from "react-dom";
-import Terminal from "../Terminal/Terminal";
-import StandardHome from "./StandardHome";
-import devIcon from "../../assets/dev-icon.svg";
+import Branches from "./Branches";
+import { Link } from "react-router-dom";
+import Experience from "./about";
+import { getFeaturedProjects } from "../data/projectData";
+import { loadBlogPosts } from "../../utils/blogLoader";
 
-interface HomeProps {
-  isDevMode: boolean;
-  setIsDevMode: (value: boolean) => void;
-}
+const posts = loadBlogPosts();
+const featured = getFeaturedProjects();
 
-const Home: React.FC<HomeProps> = ({ isDevMode, setIsDevMode }) => {
-  const devModeToggle = (
-    <div className="hidden md:block fixed top-28 right-8 z-[70]">
-      <button
-        onClick={() => setIsDevMode(!isDevMode)}
-        className="group relative flex items-center gap-2 rounded-full border border-paper-edge bg-paper-surface/90 px-3 py-2 shadow-paper-soft transition-all duration-300 hover:border-paper-accent/50 hover:bg-paper-layer"
-        aria-label="Toggle Developer Mode"
-      >
-        <span className="paper-logo-stamp rounded-full p-1">
-          <img
-            src={devIcon}
-            alt="Developer Mode"
-            className={`w-8 h-8 transition-all duration-300 ${isDevMode ? "drop-shadow-[0_0_8px_rgba(74,222,128,0.6)]" : "opacity-90 group-hover:-translate-y-0.5"
-              }`}
-          />
-        </span>
-        <span className="text-xs font-semibold tracking-wide text-paper-accentDeep">
-          {isDevMode ? "Exit" : "Terminal"}
-        </span>
-
-        <span className="pointer-events-none absolute right-full mr-3 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-md border border-paper-edge bg-paper-surface px-2 py-1 text-xs text-paper-accentDeep opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-          {isDevMode ? "Back to portfolio view" : "Open interactive developer terminal"}
-        </span>
-      </button>
+function Introduction() {
+  return (
+    <div className="hero">
+      <div>
+        <small><i>●</i> &nbsp;Software Engineer 2 at Rubrik</small>
+        <h1>Deep <em>Sharma</em></h1>
+        <p>I look for the parts of a system that slow people down. Then I simplify the workflow, automate repetitive tasks, or integrate AI to help people make better decisions.</p>
+      </div>
+      <Branches />
     </div>
   );
+}
 
+function SelectedProjects() {
   return (
-    <>
-      {/* Keep the toggle above section stacking contexts so it remains clickable */}
-      {typeof document !== "undefined" ? createPortal(devModeToggle, document.body) : null}
-
-      {/* Main Content */}
-      <div className={`flex flex-col items-center justify-center py-8 px-4 w-full ${isDevMode ? 'h-[550px] md:h-full' : 'min-h-[90vh]'}`}>
-        {isDevMode ? <Terminal /> : <StandardHome />}
-      </div>
-    </>
+    <section id="projects">
+      <div className="dshead"><h2>Selected projects</h2><small>02 / Builds</small></div>
+      {featured.map(item => (
+        <Link className="article-link study-link" key={item.name} to={`/projects/${item.slug}`}>
+          <span><strong>{item.name}</strong><span className="job">{item.question}</span></span>
+          <small>Case study ↗</small>
+        </Link>
+      ))}
+      <Link className="journal-link" to="/projects">All projects →</Link>
+    </section>
   );
-};
+}
 
-export default Home;
+export default function Home() {
+  return (
+    <main className="journal">
+      <Introduction />
+      <Experience />
+      <SelectedProjects />
+      <section id="writing">
+        <div className="dshead"><h2>Writing</h2><small>03 / Notes</small></div>
+        {posts.slice(0, 3).map(post => (
+          <Link className="article-link" to={`/blog/${post.slug}`} key={post.slug}>
+            <strong>{post.title}</strong>
+            <time dateTime={post.date}>
+              {new Date(post.date).toLocaleDateString("en-US", {
+                month: "short", year: "numeric", timeZone: "UTC",
+              })} · {post.readTime} ↗
+            </time>
+          </Link>
+        ))}
+        <Link className="journal-link" to="/blog">All writing →</Link>
+      </section>
+      <section id="skills">
+        <div className="dshead"><h2>Background</h2><small>04 / Study</small></div>
+        <p className="note">
+          I studied computer science at SRM Institute of Science and Technology and earned
+          my master’s at Arizona State University. My certifications cover Terraform,
+          Azure administration, development and DevOps.
+        </p>
+      </section>
+      <footer id="contact">
+        <a href="mailto:de.sharma993@gmail.com">de.sharma993@gmail.com ↗</a>
+        <a href="https://github.com/hadessharma">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/deepsharma993/">LinkedIn ↗</a>
+        <a href="#home">Top ↑</a>
+      </footer>
+    </main>
+  );
+}
