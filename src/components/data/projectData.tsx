@@ -48,9 +48,9 @@ export interface Project {
   info: string[];
   overview?: string;
   stack: string[];
-  slug?: string;
-  question?: string;
-  featured?: boolean; // Add featured flag for top projects
+  slug: string;
+  question: string;
+  featured?: boolean;
   category: ProjectCategory;
 }
 
@@ -82,6 +82,8 @@ export const projects: Project[] = [
   },
   {
     name: "Tutoring Assistant",
+    slug: "tutoring-assistant",
+    question: "How can an assistant guide students without giving away answers?",
     img: [asuTutoringImage1, asuTutoringImage2, asuTutoringImage3, asuTutoringImage4],
     app: false,
     github: "https://github.com/hadessharma",
@@ -98,6 +100,8 @@ export const projects: Project[] = [
   },
   {
     name: "Portfolio Conversational AI",
+    slug: "portfolio-conversational-ai",
+    question: "Answering questions about my work as you browse",
     img: [portfolioAgentImage1, portfolioAgentImage2, portfolioAgentImage3],
     app: false,
     github: "https://github.com/hadessharma/portfolio-react",
@@ -120,6 +124,8 @@ export const projects: Project[] = [
   },
   {
     name: "Text2SQL",
+    slug: "text2sql",
+    question: "How do you check a model’s SQL before running it?",
     img: [],
     app: false,
     github: "https://github.com/hadessharma/Text2SQL",
@@ -154,6 +160,8 @@ export const projects: Project[] = [
   },
   {
     name: "Phishing Detection",
+    slug: "phishing-detection",
+    question: "Which signals help distinguish suspicious URLs?",
     img: [phishingdetectionImage1, phishingdetectionImage2],
     app: false,
     github: "https://github.com/shoviknandy/Phishing-detection---ML",
@@ -188,6 +196,8 @@ export const projects: Project[] = [
   },
   {
     name: "Tic Tac Toe",
+    slug: "tic-tac-toe",
+    question: "Playing offline against a friend or a Minimax opponent",
     img: [tictacttoeImage1, tictacttoeImage2, tictacttoeImage3],
     app: true,
     github: "https://github.com/hadessharma/TicTacToe",
@@ -214,10 +224,4 @@ export const projects: Project[] = [
 ];
 
 // Helper function to get featured projects
-type FeaturedProject = Project & { slug: string; question: string };
-
-export const getFeaturedProjects = (): FeaturedProject[] => {
-  return projects.filter((project): project is FeaturedProject =>
-    Boolean(project.featured && project.slug && project.question)
-  );
-};
+export const getFeaturedProjects = () => projects.filter(project => project.featured);

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { FiMoon, FiSun, FiTerminal, FiX } from "react-icons/fi";
 import ChatWidget from "../ChatWidget/ChatWidget";
 import resume from "../../assets/DeepSharma.pdf";
@@ -28,7 +28,7 @@ export default function Navbar() {
       <Link to="/#home" className="signature" aria-label="Deep Sharma home">&lt;Deep /&gt;_</Link>
       <nav aria-label="Main navigation">
         <Link to="/#about">Experience</Link>
-        <Link to="/#projects">Projects</Link>
+        <NavLink to="/projects">Projects</NavLink>
         <Link to="/#writing">Writing</Link>
         <Link to="/#contact">Contact</Link>
       </nav>

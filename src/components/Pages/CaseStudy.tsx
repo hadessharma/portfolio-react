@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
-import { getFeaturedProjects } from "../data/projectData";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
+import { projects } from "../data/projectData";
 import ImageModal from "../Cards/imageModal";
 import "./caseStudy.css";
 
-const projects = getFeaturedProjects();
+
 const money = (cents: number) => "$" + (cents / 100).toFixed(2);
 
 function Receipt() {
@@ -164,45 +164,89 @@ function Gallery({ images, title }: { images: string[]; title: string }) {
   );
 }
 
+const notes = {
+  "text2sql": {
+    problem: "A plausible query can refer to a column that doesn’t exist. The challenge is to translate a question into SQL while keeping the model separate from database execution.",
+    design: "A parser turns schema definitions into a graph of tables and relationships. FLAN-T5 uses this context to generate a query. A separate validation layer checks syntax, meaning and execution constraints.",
+    tradeoff: "A query can pass structural checks and still answer the wrong question. If someone asks for active customers, the system needs to know what counts as active.",
+    lesson: "A database schema describes which joins are possible. A shared definition of the requested metric determines which joins are useful.",
+  },
+  "portfolio-conversational-ai": {
+    problem: "Visitors arrive with different questions. Someone interested in cloud automation may want a direct example without reading every project page.",
+    design: "A Markdown knowledge base supplies context for the response. FastAPI streams the answer to React, which displays text as it arrives. You can try it using the assistant button in the header.",
+    tradeoff: "A small collection of notes is easy to inspect and avoids maintaining a vector database. It also needs an editorial pass whenever a role or project changes.",
+    lesson: "Streaming changes how soon the first words appear. The quality of the answer still depends on which facts the assistant receives.",
+  },
+  "tutoring-assistant": {
+    problem: "A student’s question often describes where they got stuck. The tutoring center needed a way to turn that conversation into a study plan without handing over the solution.",
+    design: "A LangChain retrieval workflow combines student questions, course resources and tutoring transcripts. The assistant groups gaps by topic and suggests an order for reviewing them.",
+    tradeoff: "Detailed hints can cross into solving an assignment. The prompts steer the assistant toward concepts and practice activities, but the boundary still needs evaluation.",
+    lesson: "A useful plan should give the student a concrete next step and leave the reasoning to them.",
+  },
+  "phishing-detection": {
+    problem: "A suspicious-looking URL can be legitimate. The project explored how well a combination of URL and network signals can distinguish phishing links from ordinary ones.",
+    design: "The training and evaluation data covered more than 10,000 URLs. I extracted 26 lexical and network features and compared classifiers using XGBoost and scikit-learn.",
+    tradeoff: "A stricter threshold may catch more phishing attempts while also flagging legitimate sites. Overall accuracy can hide that difference.",
+    lesson: "Reviewing false alarms and missed detections separately gives a clearer picture of what a classification error would mean for a user.",
+  },
+  "tic-tac-toe": {
+    problem: "The same Android game needed to support a nearby friend over Bluetooth and a computer opponent with three difficulty levels.",
+    design: "Minimax evaluates possible moves. Alpha-beta pruning skips branches that cannot improve the choice. Bluetooth carries moves between devices, and local storage keeps game history and statistics.",
+    tradeoff: "An optimal opponent can make every round feel the same. Multiple difficulty levels let players choose how much of a challenge they want.",
+    lesson: "The rules for a legal move stay the same whether a player taps the screen, a device sends a move or the computer chooses a square.",
+  },
+};
+
 export default function CaseStudy() {
   const { slug } = useParams();
-  const index = projects.findIndex(item => item.slug === slug);
-  const project = projects[index];
+  const { state } = useLocation();
+  const project = projects.find(item => item.slug === slug);
   useEffect(() => {
     const previous = document.title;
     if (project) document.title = project.name + " | Deep Sharma";
     return () => { document.title = previous; };
   }, [project]);
 
-  if (!project || !slug || !(slug in studies)) return <Navigate to="/projects" replace />;
-  const study = studies[slug as keyof typeof studies];
-  const Demo = study.demo;
-  const next = projects[(index + 1) % projects.length];
+  if (!project || !slug) return <Navigate to="/projects" replace />;
+  const content = { ...studies, ...notes }[slug as keyof typeof studies | keyof typeof notes];
+  if (!content) return <Navigate to="/projects" replace />;
+  const study = "demo" in content ? content : null;
+  const group = projects.filter(item => !!item.featured === !!project.featured);
+  const index = group.indexOf(project);
+  const next = group[(index + 1) % group.length];
+  const fromIndex = typeof state?.archive === "string";
+  const back = fromIndex ? "/projects" + (state.archive ? "?" + state.archive : "") + "#project-index" : "/projects";
+  const Demo = study?.demo;
+
   return (
     <main className="journal case">
       <div className="dsrow">
-        <Link className="journal-link" to="/#projects">← Selected projects</Link>
-        <small>Case study / 0{index + 1}</small>
+        {study && !fromIndex
+          ? <Link className="journal-link" to="/#projects">← Selected projects</Link>
+          : <Link className="journal-link" to={back}>← Project archive</Link>}
+        <small>{study ? "Case study" : "Project notes"} / 0{index + 1}</small>
       </div>
       <h1>{project.name}</h1>
       <p className="lead">{project.question}</p>
-      <p className="problem">{study.problem}</p>
-      <section>
-        <div className="dshead"><h2>{study.prompt}</h2><small>Interactive</small></div>
-        <p className="note">{study.guide}</p>
-        <Demo />
-      </section>
+      <p className="problem">{content.problem}</p>
+      {study && Demo && (
+        <section>
+          <div className="dshead"><h2>{study.prompt}</h2><small>Interactive</small></div>
+          <p className="note">{study.guide}</p>
+          <Demo />
+        </section>
+      )}
       <section className="analysis">
-        <h2>How it works</h2><p>{study.design}</p>
-        <h2>The trade-off</h2><p>{study.tradeoff}</p>
-        <h2>Takeaway</h2><p>{study.lesson}</p>
+        <h2>How it works</h2><p>{content.design}</p>
+        <h2>The trade-off</h2><p>{content.tradeoff}</p>
+        <h2>Takeaway</h2><p>{content.lesson}</p>
       </section>
       <section>
-        <div className="dshead"><h2>Inside the project</h2><small>Gallery</small></div>
-        <Gallery images={project.img} title={project.name} />
+        <div className="dshead"><h2>Inside the project</h2><small>{project.img.length ? "Gallery" : "Stack"}</small></div>
+        {project.img.length > 0 && <Gallery images={project.img} title={project.name} />}
         <small>{project.stack.join(" · ")}</small>
         <div className="resources">
-          <a href={project.github}>Source code ↗</a>
+          <a href={project.github}>{slug === "tutoring-assistant" ? "GitHub profile" : "Source code"} ↗</a>
           {project.demo?.map(d => <a key={d.link} href={d.link}>{d.title} ↗</a>)}
           {slug === "fairshare" && <Link to="/blog/building-fairshare-smart-bill-splitter">Engineering notes →</Link>}
         </div>

@@ -11,6 +11,7 @@ const Projects = lazy(() => import("./components/Pages/projects"));
 
 function Portfolio() {
   const { pathname, hash, key } = useLocation();
+  const sectionKey = pathname === "/" ? key : null;
   useLayoutEffect(() => {
     const section = document.getElementById(hash.slice(1));
     if (section instanceof HTMLDetailsElement) {
@@ -19,7 +20,7 @@ function Portfolio() {
     }
     if (section) section.scrollIntoView();
     else window.scrollTo(0, 0);
-  }, [pathname, hash, key]);
+  }, [pathname, hash, sectionKey]);
 
   return (
     <>
